@@ -500,9 +500,11 @@
                         <label for="gender">Jenis Kelamin</label>
                         <div class="select-wrapper">
                             <select name="gender" id="gender">
-                                {% for g in gender_options %}
-                                <option value="{{ g }}" {% if input_data and input_data.gender==g %}selected{% endif %}>
-                                    {{ g }}</option>
+                                {% for value, label in gender_options.items() %}
+                                <option value="{{ value }}" {% if input_data and input_data.gender==value %}selected{%
+                                    endif %}>
+                                    {{ label }}
+                                </option>
                                 {% endfor %}
                             </select>
                         </div>
@@ -520,9 +522,11 @@
                         <label for="smoking_history">Riwayat Merokok</label>
                         <div class="select-wrapper">
                             <select name="smoking_history" id="smoking_history">
-                                {% for s in smoking_options %}
-                                <option value="{{ s }}" {% if input_data and input_data.smoking_history==s %}selected{%
-                                    endif %}>{{ s }}</option>
+                                {% for value, label in smoking_options.items() %}
+                                <option value="{{ value }}" {% if input_data and input_data.smoking_history==value
+                                    %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
                                 {% endfor %}
                             </select>
                         </div>

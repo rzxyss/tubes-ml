@@ -7,15 +7,28 @@ app = Flask(__name__)
 # Load model (pipeline lengkap)
 model = joblib.load("diabetes.pkl")
 
-# Mapping untuk tampilan
-gender_options = ["Female", "Male", "Other"]
-smoking_options = ["No Info", "current", "ever", "former", "never", "not current"]
+gender_options = {
+    "Female": "Perempuan",
+    "Male": "Laki-laki",
+    "Other": "Lainnya"
+}
+
+smoking_options = {
+    "No Info": "Tidak Diketahui",
+    "current": "Perokok Aktif",
+    "ever": "Pernah Merokok",
+    "former": "Mantan Perokok",
+    "never": "Tidak Pernah Merokok",
+    "not current": "Tidak Merokok Saat Ini"
+}
 
 @app.route('/')
 def home():
-    return render_template('index.html', 
-                           gender_options=gender_options,
-                           smoking_options=smoking_options)
+    return render_template(
+        'index.html',
+        gender_options=gender_options,
+        smoking_options=smoking_options
+    )
 
 @app.route('/predict', methods=['POST'])
 def predict():
