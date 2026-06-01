@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Diabetes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f5f2ee;
+            --surface: #ffffff;
+            --border: #ddd8d0;
+            --border-focus: #3d3530;
+            --text-primary: #1e1a17;
+            --text-secondary: #7a7068;
+            --text-label: #4a4440;
+            --accent: #c0392b;
+            --accent-light: #f9eeec;
+            --input-bg: #faf9f7;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+            --radius: 6px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 48px 20px;
+            line-height: 1.6;
+        }
+
+        .page-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-header .eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 {
+            font-family: 'Lora', serif;
+            font-size: clamp(26px, 5vw, 34px);
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            max-width: 420px;
+        }
+
+        .divider {
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px 28px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-label);
+        }
+
+        label .hint {
+            font-weight: 300;
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-left: 4px;
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: var(--text-primary);
+            appearance: none;
+            -webkit-appearance: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            outline: none;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(61, 53, 48, 0.07);
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 5px solid var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .radio-option {
+            flex: 1;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            text-align: center;
+            padding: 9px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--input-bg);
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s;
+            user-select: none;
+        }
+
+        .radio-option input[type="radio"]:checked+label {
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+            color: #ffffff;
+        }
+
+        .radio-option label:hover {
+            border-color: var(--border-focus);
+            color: var(--text-primary);
+        }
+
+        .form-separator {
+            margin: 32px 0;
+            border: none;
+            border-top: 1px solid var(--border);
+        }
+
+        .submit-row {
+            margin-top: 32px;
+        }
+
+        .submit-note {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .btn-submit {
+            padding: 12px 32px;
+            background: var(--text-primary);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            transition: background 0.15s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .btn-submit:hover {
+            background: #3d3530;
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+        }
+
+        /* Result Card styles */
+        .result-card {
+            margin-top: 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--input-bg);
+        }
+
+        .result-header .label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+        }
+
+        .result-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .result-badge.tinggi {
+            background-color: #fef1f0;
+            color: var(--accent);
+        }
+
+        .result-badge.sedang {
+            background-color: #fffaf0;
+            color: #e67e22;
+        }
+
+        .result-badge.rendah {
+            background-color: #f0f7f0;
+            color: #27ae60;
+        }
+
+        .result-body {
+            padding: 32px 24px;
+        }
+
+        .result-score-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .result-score {
+            font-family: 'Lora', serif;
+            font-size: 56px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .result-score-unit {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-left: 6px;
+            margin-top: 8px;
+        }
+
+        .result-bar-track {
+            height: 8px;
+            background: #e8e8e8;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .result-bar-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 4px;
+            transition: width 0.6s ease-out;
+        }
+
+        .result-bar-fill.tinggi {
+            width: 78%;
+            background-color: var(--accent);
+        }
+
+        .result-bar-fill.sedang {
+            width: 50%;
+            background-color: #e67e22;
+        }
+
+        .result-bar-fill.rendah {
+            width: 25%;
+            background-color: #27ae60;
+        }
+
+        .result-bar-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .result-desc {
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .result-desc strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .result-factors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .factor-tag {
+            padding: 6px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .factor-tag.warn {
+            background-color: #fef1f0;
+            border-color: #f5d5d1;
+            color: var(--accent);
+        }
+
+        .result-disclaimer {
+            padding: 16px 24px;
+            background: #fffaf0;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: #d35400;
+            line-height: 1.5;
+        }
+
+        .input-summary {
+            margin-top: 20px;
+            padding: 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .input-summary strong {
+            color: var(--text-primary);
+        }
+
+        .result-error {
+            background-color: #fef5f0;
+            border-color: #e67e22;
+            color: #d35400;
+        }
+
+        .result-error strong {
+            color: #d35400;
+        }
+
+        /* Responsive */
+        @media (max-width: 560px) {
+            body {
+                padding: 28px 16px;
+            }
+
+            .form-card {
+                padding: 28px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .form-group.full-width {
+                grid-column: 1;
+            }
+
+            .submit-row {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .btn-submit {
+                text-align: center;
+                width: 100%;
+                padding: 13px;
+            }
+
+            .submit-note {
+                text-align: center;
+            }
+
+            .page-header {
+                margin-bottom: 30px;
+            }
+
+            .page-header h1 {
+                font-size: clamp(22px, 5vw, 28px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <div class="eyebrow">Kelompok D11</div>
+            <div class="divider"></div>
+            <h1>Prediksi Risiko Diabetes</h1>
+        </div>
+
+        <div class="form-card">
+            <form method="POST" action="/predict">
+
+                <div class="section-label">Informasi Pribadi</div>
+
+                <div class="form-grid">
+
+                    <!-- Jenis Kelamin -->
+                    <div class="form-group">
+                        <label for="gender">Jenis Kelamin</label>
+                        <div class="select-wrapper">
+                            <select name="gender" id="gender">
+                                {% for g in gender_options %}
+                                <option value="{{ g }}" {% if input_data and input_data.gender==g %}selected{% endif %}>
+                                    {{ g }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Usia -->
+                    <div class="form-group">
+                        <label for="age">Usia <span class="hint">(tahun)</span></label>
+                        <input type="number" name="age" id="age" step="1"
+                            value="{{ input_data.age if input_data else 30 }}" min="1" max="120" required>
+                    </div>
+
+                    <!-- Riwayat Merokok -->
+                    <div class="form-group full-width">
+                        <label for="smoking_history">Riwayat Merokok</label>
+                        <div class="select-wrapper">
+                            <select name="smoking_history" id="smoking_history">
+                                {% for s in smoking_options %}
+                                <option value="{{ s }}" {% if input_data and input_data.smoking_history==s %}selected{%
+                                    endif %}>{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr class="form-separator">
+                <div class="section-label">Kondisi Medis</div>
+
+                <div class="form-grid">
+
+                    <!-- Hipertensi -->
+                    <div class="form-group">
+                        <label>Hipertensi</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="hypertension" id="hypertension_ya" value="1" {% if input_data
+                                    and input_data.hypertension=='Ya' %}checked{% endif %}>
+                                <label for="hypertension_ya">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="hypertension" id="hypertension_tidak" value="0" {% if not
+                                    input_data or input_data.hypertension=='Tidak' %}checked{% endif %}>
+                                <label for="hypertension_tidak">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Penyakit Jantung -->
+                    <div class="form-group">
+                        <label>Penyakit Jantung</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="heart_disease" id="heart_ya" value="1" {% if input_data and
+                                    input_data.heart_disease=='Ya' %}checked{% endif %}>
+                                <label for="heart_ya">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="heart_disease" id="heart_tidak" value="0" {% if not input_data
+                                    or input_data.heart_disease=='Tidak' %}checked{% endif %}>
+                                <label for="heart_tidak">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr class="form-separator">
+                <div class="section-label">Data Klinis</div>
+
+                <div class="form-grid">
+
+                    <!-- BMI -->
+                    <div class="form-group">
+                        <label for="bmi">BMI <span class="hint">(Body Mass Index)</span></label>
+                        <input type="number" name="bmi" id="bmi" step="0.1"
+                            value="{{ input_data.bmi if input_data else 25.0 }}" min="10" max="60" required>
+                    </div>
+
+                    <!-- HbA1c -->
+                    <div class="form-group">
+                        <label for="hba1c">HbA1c Level</label>
+                        <input type="number" name="hba1c" id="hba1c" step="0.1"
+                            value="{{ input_data.hba1c if input_data else 5.5 }}" min="3" max="15" required>
+                    </div>
+
+                    <!-- Blood Glucose -->
+                    <div class="form-group full-width">
+                        <label for="blood_glucose">Blood Glucose Level <span class="hint">(mg/dL)</span></label>
+                        <input type="number" name="blood_glucose" id="blood_glucose" step="1"
+                            value="{{ input_data.blood_glucose if input_data else 100 }}" min="50" max="500" required>
+                    </div>
+
+                </div>
+
+                <div class="submit-row">
+                    <button type="submit" class="btn-submit">Prediksi Sekarang</button>
+                </div>
+
+            </form>
+
+            {% if hasil %}
+            <div class="result-card">
+                <div class="result-header">
+                    <span class="label">Hasil Prediksi</span>
+                    <span class="result-badge {% if hasil == 'POSITIF' %}tinggi{% else %}rendah{% endif %}">DIABETES {{
+                        hasil }}</span>
+                </div>
+
+                <div class="result-body">
+                    <div class="result-score-row">
+                        <span class="result-score">{{ confidence }}</span>
+                        <span class="result-score-unit">/ 100</span>
+                    </div>
+
+                    <div class="result-bar-track">
+                        <div class="result-bar-fill {% if hasil == 'POSITIF' %}tinggi{% else %}rendah{% endif %}"></div>
+                    </div>
+
+                    <p style="text-align: center; color: var(--text-primary); margin-top: 20px; font-size: 15px;">
+                        <strong>Tingkat keyakinan: {{ confidence }}%</strong>
+                    </p>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="result-card">
+                <div class="result-disclaimer" style="background: #fef5f0; padding: 24px; border: 1px solid #f5d5d1;">
+                    <strong style="color: #d35400;">Error:</strong> <span style="color: #d35400;">{{ error }}</span>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+
+</html>
